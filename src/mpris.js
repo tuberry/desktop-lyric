@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: NowLoadY
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 
@@ -29,17 +28,15 @@ export default class Mpris extends F.Mortal {
     }
 
     $buildSources() {
-        let abort = new F.Source.Cancel(),
-            proxy = new F.Source.Proxy(null,
-                '/org/mpris/MediaPlayer2', (...xs) => this.$onProxyReady(...xs),
-                ['g-properties-changed', (...xs) => this.$onProxyChange(...xs)],
-                ['Seeked', (_p, _s, [pos]) => this.emit('seeked', pos / 1000)],
-                'org.gnome.Shell.Extensions.DesktopLyric.MprisPlayer'),
+        let nix = new F.Source.Cancel(),
+            bus = new F.Source.Proxy('', '/org/mpris/MediaPlayer2', 'org.gnome.Shell.Extensions.DesktopLyric.MprisPlayer',
+                (...xs) => this.$onProxyReady(...xs), ['g-properties-changed', (...xs) => this.$onProxyChange(...xs)],
+                ['Seeked', (_p, _s, [pos]) => this.emit('seeked', pos / 1000)]),
             tap = new F.Source(() => new WeakMap()[$_](it => Media.players.forEach(x => this.$listen(x, it))),
-                x => Media.players.forEach(p => this.$close(p, x)), true),
-            media = new F.Source.Handler(Media, 'player-added', (_a, p) => { this.$listen(p) && this.$refresh(); },
-                'player-removed', (a, p) => { if(!a._players.has(p._busName)) this.$close(p) && this.$refresh(); });
-        this.$src = F.Source.tie(this, {abort, tap, proxy}, media);
+                x => Media.players.forEach(p => this.$close(p, x))),
+            dog = new F.Source.Handler(Media, 'player-added', (_a, p) => { this.$listen(p) && this.$refresh(); },
+                'player-removed', (a, p) => { a._players.has(p._busName) || this.$close(p) && this.$refresh(); });
+        this.$src = F.Source.tie(this, {nix, tap, bus}, dog);
         this.$buildWidgets();
     }
 
@@ -85,30 +82,30 @@ export default class Mpris extends F.Mortal {
     }
 
     $refresh(tap = this.$src.tap.hub) {
-        let best,
+        let winner,
             priors = this.$priority.length,
             scores = new Int8Array(priors);
         out: for(let player of Media.players) {
-            let buf = [],
-                cmp = true,
-                pin = this.$pindex(player);
+            let tally = [],
+                equal = true,
+                index = this.$pindex(player);
             for(let delta, score, i = 0; i < priors; i++) {
-                score = this.$priority[i](player, tap, pin);
-                if(cmp) {
+                score = this.$priority[i](player, tap, index);
+                if(equal) {
                     delta = score - scores[i];
                     if(delta < 0) continue out;
-                    if(delta > 0) cmp = false, best = player._busName;
+                    if(delta > 0) equal = false, winner = player._busName;
                 }
-                buf.push(score);
+                tally.push(score);
             }
-            if(!cmp) scores = buf;
+            if(!equal) scores = tally;
         }
-        if(best === this.$bus) return;
+        if(winner === this.$bus) return;
         this.emit('active', false);
-        this.$src.proxy.switch(best, best);
+        this.$src.bus.switch(winner, winner);
     }
 
-    get $bus() { return this.$src.proxy.hub?.gName; }
+    get $bus() { return this.$src.bus.hub?.gName; }
 
     get $player() { return Media._players.get(this.$bus); }
 
@@ -121,7 +118,7 @@ export default class Mpris extends F.Mortal {
             this.emit('active', true);
             this.$update(proxy.get_cached_property('Metadata'));
         } else {
-            this.$src.proxy.dispel();
+            this.$src.bus.dispel();
         }
     }
 
@@ -144,10 +141,10 @@ export default class Mpris extends F.Mortal {
     }
 
     genPlayerItem() {
-        let txt = _('Player');
+        let text = _('Player');
         let spot = x => x._mprisProxy.Identity;
-        return new PopupMenu.PopupSubMenuMenuItem(txt)[$_](it => {
-            this.connect('active', (_a, x) => it.label.set_text(x ? `${txt}: ${this.$player.source.title ?? spot(this.$player)}` : txt));
+        return new PopupMenu.PopupSubMenuMenuItem(text)[$_](it => {
+            this.connect('active', (_a, x) => it.label.set_text(x ? `${text}: ${this.$player.source.title ?? spot(this.$player)}` : text));
             it.menu[$$].addMenuItem([
                 new PopupMenu.PopupMenuSection()[$].connect('open-state-changed', (sub, open) => open && M.upsert(sub,
                     menu => menu.addMenuItem(new PopupMenu.PopupImageMenuItem('', '')[$].connect('activate', ({[hub]: id}) =>
@@ -165,11 +162,10 @@ export default class Mpris extends F.Mortal {
         });
     }
 
-    async getPosition() { // Ref: https://www.andyholmes.ca/articles/dbus-in-gjs.html
-        let pos = await Gio.DBus.session.call(this.$bus, '/org/mpris/MediaPlayer2', 'org.freedesktop.DBus.Properties', 'Get',
-            T.pickle(['org.mpris.MediaPlayer2.Player', 'Position'], '(ss)'), null, Gio.DBusCallFlags.NONE, -1, this.$src.abort.reborn());
-        return pos.recursiveUnpack()[0] / 1000;
+    getPosition() { // Ref: https://www.andyholmes.ca/articles/dbus-in-gjs.html
+        return F.Source.Proxy.invoke(this.$bus, '/org/mpris/MediaPlayer2', 'org.freedesktop.DBus.Properties', 'Get',
+            T.pickle(['org.mpris.MediaPlayer2.Player', 'Position'], '(ss)'), x => x / 1000, this.$src.nix.reborn());
     }
 
-    get status() { return this.$src.proxy.hub?.PlaybackStatus === 'Playing'; }
+    get status() { return this.$src.bus.hub?.PlaybackStatus === 'Playing'; }
 }

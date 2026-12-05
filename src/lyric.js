@@ -55,24 +55,26 @@ const Provider = [
 ];
 
 export default class Lyric extends F.Mortal {
+    static NONE = '-';
+
     static term({title, artist, album}, sepTitle = ' ', sepArtist = ' ', useAlbum = false) {
         return [title, artist.join(sepArtist), useAlbum ? album : ''].filter(T.id).join(sepTitle);
     }
 
     $bindSettings(set) {
         this.$set = set.tie(this, [
-            K.FABK, [K.PATH, x => x || F.temp()], [K.PRVD, x => Provider[x]],
-            [K.ONLN, null, x => this.$src.client.toggle(x)],
+            K.FABK, [K.ONLN, null, x => this.$src.web.toggle(x)],
+            [K.PATH, x => x || F.temp()], [K.PRVD, x => Provider[x]],
         ]);
     }
 
     $buildSources() {
-        let cancel = new F.Source.Cancel();
-        let client = new F.Source(() => new Soup.Session({timeout: 30}), x => x.abort(), this[K.ONLN]);
-        this.$src = F.Source.tie(this, {cancel, client});
+        let nix = new F.Source.Cancel();
+        let web = new F.Source(() => new Soup.Session({timeout: 30}), x => x.abort(), this[K.ONLN]);
+        this.$src = F.Source.tie(this, {nix, web});
     }
 
-    async load(song, doze, reload, cancel = this.$src.cancel.reborn()) {
+    async load(song, doze, reload, cancel = this.$src.nix.reborn()) {
         if(!song.title) return '';
         let file = T.fopen(this.path(song));
         try {
@@ -80,9 +82,9 @@ export default class Lyric extends F.Mortal {
             return T.decode((await T.fread(file, cancel))[0]);
         } catch(e) {
             doze();
-            if(F.Source.Cancel.expected(e) || !this.$src.client.active) throw e;
+            if(F.Source.Cancel.expected(e) || !this.$src.web.active) throw e;
             try {
-                let ret = await this[K.PRVD].fetch(song, this.$src.client.hub, cancel, this[K.FABK]) || ' ';
+                let ret = await this[K.PRVD].fetch(song, this.$src.web.hub, cancel, this[K.FABK]) || Lyric.NONE;
                 T.fwrite(file, ret).catch(T.nop);
                 return ret;
             } catch(e1) {
@@ -93,7 +95,7 @@ export default class Lyric extends F.Mortal {
     }
 
     unload(song) {
-        this.path(song)[$_](p => T.exist(p) && T.fwrite(p, ' ').catch(T.nop));
+        this.path(song)[$_](p => T.exist(p) && T.fwrite(p, Lyric.NONE).catch(T.nop));
     }
 
     path(song) {

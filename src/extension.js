@@ -27,11 +27,11 @@ class DesktopLyric extends F.Mortal {
 
     $buildSources() {
         let lyric = new Lyric(this.$set),
-            tray = new F.Source(() => this.$genSystray(), true),
-            play = new F.Source.Timer((x = this[K.SPAN]) => [() => this.setPosition(this.$pos + x + 0.225), x], false),
+            tray = new F.Source(() => this.$genSystray()),
+            play = new F.Source((x = this[K.SPAN]) => new F.Source.Timer(() => this.setPosition(this.$pos + x + 0.225), x, false), false),
             sync = new F.Source.Defer(T.nop, async (n, p) => (x => (n > 5 || Math.abs(x - p) > 6000)[$_](it =>
                 (it || !n) && this.setPosition(x)))(await this.$src.mpris.getPosition().catch(T.nop)), 400), // HACK: workaround for stale positions from buggy mpris when changing songs
-            paper = new F.Source(() => this[K.MINI] ? new Paper.Panel(tray.hub, this.$set) : new Paper.Desktop(this[K.DRAG], this.$set), true),
+            paper = new F.Source(() => this[K.MINI] ? new Paper.Panel(tray.hub, this.$set) : new Paper.Desktop(this[K.DRAG], this.$set)),
             mpris = new Mpris(this.$set)[$$].connect([
                 ['update', (_p, x) => this.setSong(x)],
                 ['active', (_p, x) => this.setActive(x)],
@@ -49,7 +49,7 @@ class DesktopLyric extends F.Mortal {
             mini: new M.SwitchItem(_('Minimize'), this[K.MINI], x => this.$set.set(K.MINI, x)),
             drag: this[K.MINI] ? null : this.$genDragItem(),
             sep0: new M.Separator(),
-            tidy: new M.Item(_('Unload'), () => this[$].setLyric('').$src.lyric.unload(this.song)),
+            tidy: new M.Item(_('Unload'), () => this[$].setLyric().$src.lyric.unload(this.song)),
             load: new M.Item(_('Reload'), () => this.loadLyric(true)),
             // sync: new M.Item(_('Resynchronize'), () => this.$src.sync.revive()),
             play: null, // lateinit
@@ -98,7 +98,7 @@ class DesktopLyric extends F.Mortal {
         if(active) return;
         this.setPlaying(false);
         this.$src.paper.hub.clearLyric();
-        delete this.song;
+        this.song = null;
     }
 
     setPosition(pos) {
@@ -118,10 +118,10 @@ class DesktopLyric extends F.Mortal {
     loadLyric(reload) {
         if(!this.song) return;
         if(this.song.lyric !== null) this.setLyric(this.song.lyric);
-        else this.$src.lyric.load(this.song, () => this.setLyric(''), reload).then(x => this.setLyric(x)).catch(T.nop);
+        else this.$src.lyric.load(this.song, () => this.setLyric(), reload).then(x => this.setLyric(x)).catch(T.nop);
     }
 
-    setLyric(lyrics) {
+    setLyric(lyrics = '') {
         if(!this.$src.paper.active) return;
         this.$src.paper.hub[$].song(this[K.MINI] ? Lyric.term(this.song, ' - ', '/') : '')[$]
             .setLength(this.song.length)

@@ -254,7 +254,7 @@ export class Desktop extends PaperBase {
     }
 
     $buildSources() {
-        this.$src = F.Source.tie(this, {drag: new F.Source(() => this.$genDraggable())},
+        this.$src = F.Source.tie(this, {drag: new F.Source(() => this.$genDraggable(), false)},
             new F.Source.Handler(F.theme(), 'notify::scale-factor', () => this.$onFontSet()));
     }
 
@@ -272,7 +272,7 @@ export class Desktop extends PaperBase {
                 cr.restore();
                 f.apply(a, xs);
             },
-        }], true);
+        }]);
         this.$reshape(global.get_pointer());
         return DND.makeDraggable(this)[$_](it => T.inject(it,
             'destroy', () => () => { border.destroy(); it._dragComplete(); },
