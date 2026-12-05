@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/ui.js:567
+#: src/ui.js:582
 msgid "Click or press ENTER to apply changes"
 msgstr "单击或按回车应用更改"
 
@@ -25,29 +25,109 @@ msgstr "单击或按回车应用更改"
 msgid "Pinned"
 msgstr "选定"
 
-#: src/prefs.js:43
-msgid "Decor color"
-msgstr "装饰颜色"
+#: src/prefs.js:38
+msgid "_Show progress"
+msgstr "显示进度(_S)"
 
-#: src/prefs.js:44
-msgid "Active color"
-msgstr "已唱颜色"
+#: src/prefs.js:39
+msgid "_Refresh interval"
+msgstr "刷新间隔(_R)"
 
-#: src/prefs.js:45
-msgid "Inactive color"
-msgstr "未唱颜色"
-
-#: src/prefs.js:46
+#: src/prefs.js:39
 msgid "ms"
 msgstr "毫秒"
 
-#: src/prefs.js:47
+#: src/prefs.js:40
+msgid "S_ystray"
+msgstr "系统托盘(_Y)"
+
+#: src/prefs.js:40
+msgid "Left"
+msgstr "左侧"
+
+#: src/prefs.js:40
+msgid "Center"
+msgstr "中间"
+
+#: src/prefs.js:40
+msgid "Right"
+msgstr "右侧"
+
+#: src/prefs.js:40
+msgid "Position"
+msgstr "位置"
+
+#: src/prefs.js:41
+msgid "px"
+msgstr "px"
+
+#: src/prefs.js:41
+msgid "Panel lyric width"
+msgstr "顶栏歌词宽度"
+
+#: src/prefs.js:42
+msgid "_Color"
+msgstr "前景色(_C)"
+
+#: src/prefs.js:42
+msgid "Active color"
+msgstr "已唱颜色"
+
+#: src/prefs.js:42
+msgid "Inactive color"
+msgstr "未唱颜色"
+
+#: src/prefs.js:43
+msgid "Play_er"
+msgstr "播放器(_E)"
+
+#: src/prefs.js:43
 msgid "Prefer"
 msgstr "优先"
 
-#: src/prefs.js:47
+#: src/prefs.js:43
 msgid "Only"
 msgstr "仅限"
+
+#: src/prefs.js:44
+msgid "Desktop"
+msgstr "桌面"
+
+#: src/prefs.js:45
+msgid "_Mobilize"
+msgstr "解锁位置(_M)"
+
+#: src/prefs.js:45
+msgid "Allow dragging to displace"
+msgstr "允许拖拽以变更位置"
+
+#: src/prefs.js:46
+msgid "_Font"
+msgstr "字体(_F)"
+
+#: src/prefs.js:47
+msgid "_Decoration"
+msgstr "装饰(_D)"
+
+#: src/prefs.js:47
+msgid "Outline"
+msgstr "轮廓"
+
+#: src/prefs.js:47
+msgid "Background"
+msgstr "背景"
+
+#: src/prefs.js:47
+msgid "Type"
+msgstr "类型"
+
+#: src/prefs.js:47
+msgid "Decor color"
+msgstr "装饰颜色"
+
+#: src/prefs.js:48
+msgid "Or_ientation"
+msgstr "方向(_I)"
 
 #: src/prefs.js:48
 msgid "Horizontal"
@@ -57,164 +137,84 @@ msgstr "水平"
 msgid "Vertical"
 msgstr "竖直"
 
-#: src/prefs.js:50
-msgid "Outline"
-msgstr "轮廓"
-
-#: src/prefs.js:50
-msgid "Background"
-msgstr "背景"
-
-#: src/prefs.js:50
-msgid "Type"
-msgstr "类型"
-
-#: src/prefs.js:51
-msgid "px"
-msgstr "px"
-
-#: src/prefs.js:51
-msgid "Panel lyric width"
-msgstr "顶栏歌词宽度"
-
-#: src/prefs.js:52
-msgid "Left"
-msgstr "左侧"
-
-#: src/prefs.js:52
-msgid "Center"
-msgstr "中间"
-
-#: src/prefs.js:52
-msgid "Right"
-msgstr "右侧"
-
-#: src/prefs.js:52
-msgid "Position"
-msgstr "位置"
-
-#: src/prefs.js:53 src/prefs.js:72
-msgid "NetEase Cloud"
-msgstr "网易云"
-
-#: src/prefs.js:53
-msgid "NetEase Cloud (Trans)"
-msgstr "网易云（翻译）"
-
-#: src/prefs.js:53 src/prefs.js:73
-msgid "LRCLIB"
-msgstr "LRCLIB"
-
-#: src/prefs.js:59
-msgid "_Show progress"
-msgstr "显示进度(_S)"
-
-#: src/prefs.js:60
-msgid "_Refresh interval"
-msgstr "刷新间隔(_R)"
-
-#: src/prefs.js:61
-msgid "S_ystray"
-msgstr "系统托盘(_Y)"
-
-#: src/prefs.js:62
-msgid "_Color"
-msgstr "前景色(_C)"
-
-#: src/prefs.js:63
-msgid "Play_er"
-msgstr "播放器(_E)"
-
-#: src/prefs.js:64
-msgid "Desktop"
-msgstr "桌面"
-
-#: src/prefs.js:65
-msgid "_Mobilize"
-msgstr "解锁位置(_M)"
-
-#: src/prefs.js:65
-msgid "Allow dragging to displace"
-msgstr "允许拖拽以变更位置"
-
-#: src/prefs.js:66
-msgid "_Font"
-msgstr "字体(_F)"
-
-#: src/prefs.js:67
-msgid "_Decoration"
-msgstr "装饰(_D)"
-
-#: src/prefs.js:68
-msgid "Or_ientation"
-msgstr "方向(_I)"
-
-#: src/prefs.js:69
+#: src/prefs.js:49
 msgid "Online"
 msgstr "在线"
 
-#: src/prefs.js:69
+#: src/prefs.js:49
 msgid "Try to download and save the missing lyrics"
 msgstr "尝试下载并保存缺失歌词"
 
-#: src/prefs.js:70
+#: src/prefs.js:50
 msgid "_Provider"
 msgstr "供方(_P)"
 
-#: src/prefs.js:70
+#: src/prefs.js:50
 #, javascript-format
 msgid "Prefer <a href=\"%s\">lyrics from Mpris metadata</a>"
 msgstr "<a href=\"%s\">Mpris 元数据提供的歌词</a>优先"
 
-#: src/prefs.js:71
+#: src/prefs.js:51
 msgid "URL"
 msgstr "网址"
 
-#: src/prefs.js:75
+#: src/prefs.js:52 src/prefs.js:54
+msgid "NetEase Cloud"
+msgstr "网易云"
+
+#: src/prefs.js:53 src/prefs.js:54
+msgid "LRCLIB"
+msgstr "LRCLIB"
+
+#: src/prefs.js:54
+msgid "NetEase Cloud (Trans)"
+msgstr "网易云（翻译）"
+
+#: src/prefs.js:55
 msgid "F_allback"
 msgstr "备选(_A)"
 
-#: src/prefs.js:75
+#: src/prefs.js:55
 msgid "Use the first result when searches cannot be matched precisely"
 msgstr "搜索无法精确匹配时使用首个结果"
 
-#: src/prefs.js:76
+#: src/prefs.js:56
 msgid "_Location"
 msgstr "位置(_L)"
 
-#: src/prefs.js:76
+#: src/prefs.js:56
 msgid "Filename format: <i>Title-Artist1,Artist2-Album.lrc</i>"
 msgstr "文件名格式: <i>标题-艺术家1,艺术家2-专辑.lrc</i>"
 
-#: src/extension.js:46
+#: src/extension.js:48
 msgid "Hide"
 msgstr "隐藏"
 
-#: src/extension.js:47
+#: src/extension.js:49
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/extension.js:50
+#: src/extension.js:52
 msgid "Unload"
 msgstr "清空文件"
 
-#: src/extension.js:51
+#: src/extension.js:53
 msgid "Reload"
 msgstr "重新下载"
 
-#: src/extension.js:55
+#: src/extension.js:57
 msgid "Settings"
 msgstr "设置"
 
-#: src/extension.js:68
+#: src/extension.js:70
 msgid "Mobilize"
 msgstr "解锁位置"
 
-#: src/mpris.js:142
+#: src/mpris.js:144
 msgid "Player"
 msgstr "播放器"
 
-#: src/mpris.js:158
+#: src/mpris.js:160
 msgid "Clear"
 msgstr "清除"
 
