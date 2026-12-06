@@ -1,5 +1,5 @@
+// SPDX-FileContributor: NowLoadY
 // SPDX-FileCopyrightText: tuberry
-// SPDX-FileCopyrightText: NowLoadY
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import GLib from 'gi://GLib';
@@ -106,7 +106,6 @@ export default class Mpris extends F.Mortal {
     }
 
     get $bus() { return this.$src.bus.hub?.gName; }
-
     get $player() { return Media._players.get(this.$bus); }
 
     $pindex(player) {

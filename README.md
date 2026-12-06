@@ -55,10 +55,8 @@ just --list
 ## Acknowledgements
 
 - [lyrics-finder]: online lyrics
-- [osdlyrics]: some names
 
 [license]: https://img.shields.io/badge/license-GPLv3+-green.svg
 [lyrics-finder]: https://github.com/TheWeirdDev/lyrics-finder-gnome-ext
-[osdlyrics]: https://github.com/osdlyrics/osdlyrics
 [EGO]: https://extensions.gnome.org/extension/4006/desktop-lyric/
 [Word-level lyrics]: https://github.com/marz1877/LRCv2#other-synced-lyric-formats

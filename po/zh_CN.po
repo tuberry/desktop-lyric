@@ -70,11 +70,11 @@ msgid "_Color"
 msgstr "前景色(_C)"
 
 #: src/prefs.js:42
-msgid "Active color"
+msgid "Expired color"
 msgstr "已唱颜色"
 
 #: src/prefs.js:42
-msgid "Inactive color"
+msgid "Pending color"
 msgstr "未唱颜色"
 
 #: src/prefs.js:43
@@ -106,8 +106,8 @@ msgid "_Font"
 msgstr "字体(_F)"
 
 #: src/prefs.js:47
-msgid "_Decoration"
-msgstr "装饰(_D)"
+msgid "_Ambience"
+msgstr "修饰(_A)"
 
 #: src/prefs.js:47
 msgid "Outline"
@@ -122,12 +122,12 @@ msgid "Type"
 msgstr "类型"
 
 #: src/prefs.js:47
-msgid "Decor color"
-msgstr "装饰颜色"
+msgid "Ambient color"
+msgstr "修饰颜色"
 
 #: src/prefs.js:48
-msgid "Or_ientation"
-msgstr "方向(_I)"
+msgid "_Orientation"
+msgstr "方向(_O)"
 
 #: src/prefs.js:48
 msgid "Horizontal"
@@ -186,37 +186,46 @@ msgstr "位置(_L)"
 msgid "Filename format: <i>Title-Artist1,Artist2-Album.lrc</i>"
 msgstr "文件名格式: <i>标题-艺术家1,艺术家2-专辑.lrc</i>"
 
-#: src/extension.js:48
+#: src/extension.js:53
 msgid "Hide"
 msgstr "隐藏"
 
-#: src/extension.js:49
+#: src/extension.js:54
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/extension.js:52
+#: src/extension.js:57
 msgid "Unload"
 msgstr "清空文件"
 
-#: src/extension.js:53
+#: src/extension.js:58
 msgid "Reload"
 msgstr "重新下载"
 
-#: src/extension.js:57
+#: src/extension.js:62
 msgid "Settings"
 msgstr "设置"
 
-#: src/extension.js:70
+#: src/extension.js:75
 msgid "Mobilize"
 msgstr "解锁位置"
 
-#: src/mpris.js:144
+#: src/mpris.js:143
 msgid "Player"
 msgstr "播放器"
 
-#: src/mpris.js:160
+#: src/mpris.js:159
 msgid "Clear"
 msgstr "清除"
+
+#~ msgid "Inactive color"
+#~ msgstr "未唱颜色"
+
+#~ msgid "_Decoration"
+#~ msgstr "装饰(_D)"
+
+#~ msgid "Decor color"
+#~ msgstr "装饰颜色"
 
 #, javascript-format
 #~ msgid "Expected filetype: %s"
@@ -264,9 +273,6 @@ msgstr "清除"
 
 #~ msgid "Unit: millisecond"
 #~ msgstr "单位: 毫秒"
-
-#~ msgid "Outline color"
-#~ msgstr "轮廓颜色"
 
 #~ msgid "Lyric colors"
 #~ msgstr "歌词颜色"

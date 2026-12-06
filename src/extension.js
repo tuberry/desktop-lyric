@@ -13,14 +13,19 @@ import Mpris from './mpris.js';
 import * as Paper from './paper.js';
 
 const {_} = F;
-const {$, $$, $_} = T;
+const {$, $$, $_, hub} = T;
 
 class DesktopLyric extends F.Mortal {
     $bindSettings(gset) {
-        this.$set = new F.Setting(gset).tie(this, [
+        this.$set = new F.Setting(gset, [
+            ['active-color', K.ECLR],
+            ['inactive-color', K.PCLR],
+            ['decoration-color', K.ACLR],
+            ['decoration-type', K.AMBT],
+        ][$][hub](51)).tie(this, [
             [K.MINI, null, x => this.$onMiniSet(x)],
             [K.DRAG, null, x => this.$onDragSet(x)],
-            [K.SPAN, null, x => this.$src.play.reload(x)],
+            [K.TICK, null, x => this.$src.play.reload(x)],
             [K.AREA, x => [(2 - x) ** 4, ['left', 'center', 'right'][x]], x => this.$onAreaSet(x)],
         ]);
     }
@@ -28,7 +33,7 @@ class DesktopLyric extends F.Mortal {
     $buildSources() {
         let lyric = new Lyric(this.$set),
             tray = new F.Source(() => this.$genSystray()),
-            play = new F.Source((x = this[K.SPAN]) => new F.Source.Timer(() => this.setPosition(this.$pos + x + 0.225), x, false), false),
+            play = new F.Source((x = this[K.TICK]) => new F.Source.Timer(() => this.setPosition(this.$pos + x + 0.225), x, false), false),
             sync = new F.Source.Defer(T.nop, async (n, p) => (x => (n > 5 || Math.abs(x - p) > 6000)[$_](it =>
                 (it || !n) && this.setPosition(x)))(await this.$src.mpris.getPosition().catch(T.nop)), 400), // HACK: workaround for stale positions from buggy mpris when changing songs
             paper = new F.Source(() => this[K.MINI] ? new Paper.Panel(tray.hub, this.$set) : new Paper.Desktop(this[K.DRAG], this.$set)),

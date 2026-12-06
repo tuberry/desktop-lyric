@@ -36,16 +36,16 @@ class DesktopLyricPrefs extends UI.Page {
         let astext = 'https://www.freedesktop.org/wiki/Specifications/mpris-spec/metadata/#xesam:astext';
         return [[null, [
             [[_('_Show progress')], new UI.Switch(K.PRGR)],
-            [[_('_Refresh interval')], new UI.Spin(K.SPAN, 20, 500, 10, _('ms'))],
+            [[_('_Refresh interval')], new UI.Spin(K.TICK, 16, 500, 10, _('ms'))],
             [[_('S_ystray')], new UI.Drop(K.AREA, [_('Left'), _('Center'), _('Right')], _('Position')),
                 new UI.Spin(K.PNWD, 100, 800, 50, _('px'), _('Panel lyric width'))],
-            [[_('_Color')], new UI.Color(K.ACLR, _('Active color')), new UI.Color(K.ICLR, _('Inactive color'))],
+            [[_('_Color')], new UI.Color(K.ECLR, _('Expired color')), new UI.Color(K.PCLR, _('Pending color'))],
             [[_('Play_er')], new UI.Drop(K.PLCY, [_('Prefer'), _('Only')]), new Players(K.PLST)],
         ]], [[[_('Desktop')]], [
             [[_('_Mobilize'), _('Allow dragging to displace')], new UI.Switch(K.DRAG)],
             [[_('_Font')], new UI.Font(K.FONT)],
-            [[_('_Decoration')], new UI.Drop(K.DCTP, [_('Outline'), _('Background')], _('Type')), new UI.Color(K.DCLR, _('Decor color'))],
-            [[_('Or_ientation')], new UI.Drop(K.ORNT, [_('Horizontal'), _('Vertical')])],
+            [[_('_Ambience')], new UI.Drop(K.AMBT, [_('Outline'), _('Background')], _('Type')), new UI.Color(K.ACLR, _('Ambient color'))],
+            [[_('_Orientation')], new UI.Drop(K.ORNT, [_('Horizontal'), _('Vertical')])],
         ]], [[[_('Online'), _('Try to download and save the missing lyrics')], new UI.Switch(K.ONLN)], [
             [[_('_Provider'), _('Prefer <a href="%s">lyrics from Mpris metadata</a>').format(astext)],
                 new UI.Help(({h}) => [h(_('URL')), [

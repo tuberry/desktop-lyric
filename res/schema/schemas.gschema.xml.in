@@ -36,14 +36,14 @@
             <summary>desktop lyric orientation (0 - horizontal, 1 - vertical)</summary>
         </key>
         <key type="u" name="refresh-interval">
-            <range min="20" max="500"/>
-            <default>60</default>
+            <range min="16" max="500"/>
+            <default>40</default>
             <summary>lyric refresh interval (ms)</summary>
         </key>
-        <key type="u" name="decoration-type">
+        <key type="u" name="ambient-type">
             <range min="0" max="1"/>
             <default>0</default>
-            <summary>desktop lyric decoration type (0 - outline, 1 - background)</summary>
+            <summary>desktop lyric ambient type (0 - outline, 1 - background)</summary>
         </key>
         <key type="u" name="player-pin-policy">
             <range min="0" max="1"/>
@@ -55,17 +55,17 @@
             <default>300</default>
             <summary>panel lyric fixed width (pixels)</summary>
         </key>
-        <key type="s" name="active-color">
+        <key type="s" name="expired-color">
             <default>"80"</default>
-            <summary>desktop lyric active color</summary>
+            <summary>lyric expired color</summary>
         </key>
-        <key type="s" name="inactive-color">
+        <key type="s" name="pending-color">
             <default>"80"</default>
-            <summary>desktop lyric inactive color</summary>
+            <summary>lyric pending color</summary>
         </key>
-        <key type="s" name="decoration-color">
+        <key type="s" name="ambient-color">
             <default>"20"</default>
-            <summary>desktop lyric decoration color</summary>
+            <summary>desktop lyric ambient color</summary>
         </key>
         <key type="s" name="font-name">
             <default>"Sans 32"</default>
@@ -82,6 +82,24 @@
         <key type="as" name="player-pin-list">
             <default>[]</default>
             <summary>player pin list</summary>
+        </key>
+        <!-- legacy settings -->
+        <key type="u" name="decoration-type">
+            <range min="0" max="1"/>
+            <default>0</default>
+            <summary>desktop lyric decoration type (0 - outline, 1 - background)</summary>
+        </key>
+        <key type="s" name="active-color">
+            <default>"80"</default>
+            <summary>desktop lyric active color</summary>
+        </key>
+        <key type="s" name="inactive-color">
+            <default>"80"</default>
+            <summary>desktop lyric inactive color</summary>
+        </key>
+        <key type="s" name="decoration-color">
+            <default>"20"</default>
+            <summary>desktop lyric decoration color</summary>
         </key>
     </schema>
 </schemalist>
