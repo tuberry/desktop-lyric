@@ -52,7 +52,7 @@ class DesktopLyricPrefs extends UI.Page {
                     [_('NetEase Cloud'), `<a href="${URL.NCM}">${URL.NCM}</a>`],
                     [_('LRCLIB'), `<a href="${URL.LRCLIB}">${URL.LRCLIB}</a>`],
                 ]]), new UI.Drop(K.PRVD, [_('NetEase Cloud'), _('NetEase Cloud (Trans)'), _('LRCLIB')])],
-            [[_('F_allback'), _('Use the first result when searches cannot be matched precisely')], new UI.Switch(K.FABK)],
+            [[_('Fall_back'), _('Use the first result when searches cannot be matched precisely')], new UI.Switch(K.FABK)],
             [[_('_Location'), _('Filename format: <i>Title-Artist1,Artist2-Album.lrc</i>')],
                 new UI.File(K.PATH, {folder: true, size: true, open: true})],
         ]]];

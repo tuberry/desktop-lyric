@@ -171,8 +171,8 @@ msgid "NetEase Cloud (Trans)"
 msgstr "网易云（翻译）"
 
 #: src/prefs.js:55
-msgid "F_allback"
-msgstr "备选(_A)"
+msgid "Fall_back"
+msgstr "备选(_B)"
 
 #: src/prefs.js:55
 msgid "Use the first result when searches cannot be matched precisely"

@@ -95,7 +95,7 @@ export default class Lyric extends F.Mortal {
     }
 
     unload(song) {
-        this.path(song)[$_](p => T.exist(p) && T.fwrite(p, Lyric.NONE).catch(T.nop));
+        this.path(song)[$_](it => T.exist(it) && T.fwrite(it, Lyric.NONE).catch(T.nop));
     }
 
     path(song) {

@@ -47,7 +47,7 @@ class CaptionEffect extends Clutter.ShaderEffect {
     $buildWidgets() {
         CaptionEffect.uniforms.forEach(uniform => {
             let p = uniform.replaceAll('_', '-');
-            this[$][p]([]).connect(`notify::${p}`, () => { this.set_uniform_float(uniform, this[p].length, this[p]); this.queue_repaint(); });
+            this[$][p]([]).connect(`notify::${p}`, () => this.set_uniform_float(uniform, this[p].length, this[p]));
         });
     }
 
@@ -100,8 +100,8 @@ class Text extends Clutter.Text {
         T.enrol(this, {upright: false, advance: 0});
     }
 
-    constructor(parent, param) {
-        parent.add_child(super({offscreenRedirect: Clutter.OffscreenRedirect.ALWAYS, ...param})[$].$buildWidgets());
+    constructor(parent) {
+        parent.add_child(super()[$].$buildWidgets());
     }
 
     $buildWidgets() {
@@ -118,8 +118,8 @@ class Text extends Clutter.Text {
                 .set_base_gravity(this.upright ? Pango.Gravity.EAST : Pango.Gravity.AUTO))[$].call());
     }
 
-    augment([from, to, turn, gobj = this]) {
-        return [from, gobj, to, T.SYNC, (_b, v) => [true, turn(v)], null];
+    augment([from, to, cast, gobj = this]) {
+        return [from, gobj, to, T.SYNC, (_b, v) => [true, cast(v)], null];
     }
 
     tint(colors) {
@@ -296,7 +296,7 @@ export class Desktop extends PaperBase {
     $transform([x, y] = this[K.SITE]) {
         this.set_position(x, y);
         let {width: w, height: h} = Main.layoutManager.findMonitorForPoint(x, y) ?? global.stage;
-        if(this[K.ORNT]) this.set_size(0.18 * w, this.$span = Math.max(0, h - y));
+        if(this[K.ORNT]) this.set_size(-1, this.$span = Math.max(0, h - y));
         else this.set_size(this.$span = Math.max(0, w - x), -1);
     }
 

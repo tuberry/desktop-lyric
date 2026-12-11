@@ -41,7 +41,7 @@ It's quite the same as installing from:
 
 - [Word-level lyrics] (😬) are not yet supported.
 
-## Contributions
+## Contributing
 
 Feel free to open issues/discussions in the repo for any questions or ideas, **particularly before making significant changes or introducing new features**.
 
