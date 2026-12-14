@@ -8,8 +8,8 @@ import * as M from './menu.js';
 import * as F from './fubar.js';
 import {Key as K} from './const.js';
 
-import Lyric from './lyric.js';
 import Mpris from './mpris.js';
+import * as Lyric from './lyric.js';
 import * as Paper from './paper.js';
 
 const {_} = F;
@@ -31,7 +31,7 @@ class DesktopLyric extends F.Mortal {
     }
 
     $buildSources() {
-        let lyric = new Lyric(this.$set),
+        let lyric = new Lyric.Loader(this.$set),
             tray = new F.Source(() => this.$genSystray()),
             play = new F.Source((x = this[K.TICK]) => new F.Source.Timer(() => this.setPosition(this.$pos + x + 0.225), x, false), false),
             sync = new F.Source.Defer(T.nop, async (n, p) => (x => (n > 5 || Math.abs(x - p) > 6000)[$_](it =>
@@ -111,8 +111,7 @@ class DesktopLyric extends F.Mortal {
     }
 
     setSong(song) {
-        if(T.homolog(this.song, song, ['title', 'album', 'lyric', 'artist'])) {
-            this.$src.paper.hub.setLength(this.song.length = song.length); // HACK: workaround for jumping lengths from NCM mpris
+        if(T.homolog(this.song, song)) {
             this.$src.sync.revive(this.$pos);
         } else {
             this.song = song;
@@ -126,11 +125,9 @@ class DesktopLyric extends F.Mortal {
         else this.$src.lyric.load(this.song, () => this.setLyric(), reload).then(x => this.setLyric(x)).catch(T.nop);
     }
 
-    setLyric(lyrics = '') {
+    setLyric(lyric = '') {
         if(!this.$src.paper.active) return;
-        this.$src.paper.hub[$].song(this[K.MINI] ? Lyric.term(this.song, ' - ', '/') : '')[$]
-            .setLength(this.song.length)
-            .setLyrics(lyrics);
+        this.$src.paper.hub.setLyrics(this[K.MINI] ? Lyric.Loader.term(this.song, ' - ', '/') : '', lyric, this.song.length);
         this.setPlaying(this.$src.mpris.status);
         this.$src.sync.revive(this.$pos);
     }
