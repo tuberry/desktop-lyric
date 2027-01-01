@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: tuberry
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import GLib from 'gi://GLib';
+
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import * as T from './util.js';
@@ -33,7 +35,7 @@ class DesktopLyric extends F.Mortal {
     $buildSources() {
         let lyric = new Lyric.Loader(this.$set),
             tray = new F.Source(() => this.$genSystray()),
-            play = new F.Source((x = this[K.TICK]) => new F.Source.Timer(() => this.setPosition(this.$pos + x + 0.225), x, false), false),
+            play = new F.Source((x = this[K.TICK]) => new F.Source.Timer(() => this.setPosition(this.$pos + (GLib.get_monotonic_time() - this.$stamp) / 1000), x, false), false),
             sync = new F.Source.Defer(T.nop, async (n, p) => (x => (n > 5 || Math.abs(x - p) > 6000)[$_](it =>
                 (it || !n) && this.setPosition(x)))(await this.$src.mpris.getPosition().catch(T.nop)), 400), // HACK: workaround for stale positions from buggy mpris when changing songs
             paper = new F.Source(() => this[K.MINI] ? new Paper.Panel(tray.hub, this.$set) : new Paper.Desktop(this[K.DRAG], this.$set)),
@@ -95,6 +97,7 @@ class DesktopLyric extends F.Mortal {
 
     setPlaying(playing) {
         this.$viewPaper();
+        if(playing) this.$stamp = GLib.get_monotonic_time();
         this.$src.play.toggle(playing && this.$src.paper.hub);
     }
 
@@ -108,6 +111,7 @@ class DesktopLyric extends F.Mortal {
 
     setPosition(pos) {
         this.$src.paper.hub?.setMoment(pos);
+        this.$stamp = GLib.get_monotonic_time();
     }
 
     setSong(song) {
